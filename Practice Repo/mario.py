@@ -1,49 +1,28 @@
-def shop(prices):
-    cart = []
+def main():
+    menu = {
+       "samosa" : 4.00,
+       "hotdog" : 5.00,
+       "coke" : 7.00,
+        "croissant" : 10.00
+    }
+    order = []
     total = 0.0
 
     while True:
-        item = input("Enter an item (or type 'checkout' to finish): ").lower().strip()
-
-        if item == "checkout":
+        item = input("Item: ").strip().lower()
+        if item == "done":
             break
-
-        if item in prices:
-            cart.append(item)
-            total += prices[item]
-            print(f"Added {item} (${prices[item]:.2f})")
+        elif item in menu:
+            order.append(item)
+            total += menu[item]
         else:
-            print("Sorry, that item isn't available.")
+            print("Sorry, that's not on the menu.")
 
-    return cart, total
-
-
-def print_receipt(cart, prices, total):
-    print("\n--- RECEIPT ---")
-    for bought_item in cart:
-        print(f"- {bought_item}: ${prices[bought_item]:.2f}")
-
-    print(f"Items bought: {len(cart)}")
+    if order:
+        print(f"Ordered: {', '.join(order)}")
+    else:
+        print("Ordered: nothing")
     print(f"Total: ${total:.2f}")
 
 
-def main():
-    items = {
-        "apple": 1.50,
-        "banana": 0.75,
-        "bread": 2.50,
-        "milk": 3.25,
-        "eggs": 4.00,
-        "cheese": 5.50,
-        "coffee": 8.00,
-        "rice": 3.75,
-        "chicken": 7.50,
-        "pasta": 1.80,
-    }
-
-    cart, total = shop(items)
-    print_receipt(cart, items, total)
-
-
-if __name__ == "__main__":
-    main()
+main()
