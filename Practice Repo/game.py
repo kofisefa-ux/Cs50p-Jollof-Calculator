@@ -1,27 +1,32 @@
 def main():
-    minutes_by_subject = {}
+    counts = get_word()
+    print_summary(counts)
 
+
+def get_word():
+    counts = {}
     while True:
-        subject = input("Subject: ").strip()
-        if subject.lower() == "stop":
+        x = input("Word: ").strip().lower()
+
+        if x == "stop":
             break
-        elif subject.lower() == "":
-            print("Enter a real subject!")
-            continue
-
-        minutes = int(input("Minutes: "))
-        if subject in minutes_by_subject:
-            minutes_by_subject[subject] += minutes
+        if x in counts:
+            counts[x] += 1
         else:
-            minutes_by_subject[subject] = minutes
+            counts[x] = 1
+        
+    return counts
 
-    print("\nStudy Summary:")
-    total = 0
-    for subject in minutes_by_subject:
-        print(f"- {subject}: {minutes_by_subject[subject]} mins")
-        total += minutes_by_subject[subject]
+def print_summary(counts):
+    print("\n--- WORD COUNTS ---")
+    for word, count in counts.items():
+        if count > 1:
+            print(f"{word}: {count}x")
+        else:
+            print(f"{word}: {count}")
 
-    print(f"Total: {total} mins")
+    print(f"Unique words: {len(counts)}")
 
 
-main()
+if __name__ == "__main__":
+    main()
