@@ -5,17 +5,24 @@ def main():
 
 def get_word():
     counts = {}
-    while True:
-        x = input("Word: ").strip().lower()
 
+    while True:
+        x = input("Word: ").strip()
+        if x.isalpha():
+            x = x.lower()
+        else:
+            print("Enter a real word!")
+            continue
         if x == "stop":
             break
+
         if x in counts:
             counts[x] += 1
         else:
             counts[x] = 1
-        
+
     return counts
+
 
 def print_summary(counts):
     print("\n--- WORD COUNTS ---")
@@ -28,5 +35,4 @@ def print_summary(counts):
     print(f"Unique words: {len(counts)}")
 
 
-if __name__ == "__main__":
-    main()
+main()
