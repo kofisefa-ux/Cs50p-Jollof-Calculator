@@ -1,38 +1,22 @@
 def main():
-    counts = get_word()
-    print_summary(counts)
-
-
-def get_word():
-    counts = {}
+    prices = []
 
     while True:
-        x = input("Word: ").strip()
-        if x.isalpha():
-            x = x.lower()
-        else:
-            print("Enter a real word!")
-            continue
-        if x == "stop":
+        item = input("Enter an item (or 'done'): ").strip().lower()
+        if item == "done":
             break
 
-        if x in counts:
-            counts[x] += 1
-        else:
-            counts[x] = 1
+        price = float(input("enter a price: "))
+        if price < 0:
+            print("Price cannot be negative.")
+            break
+        prices.append(price)
 
-    return counts
+    total = 0
+    for price in prices:
+        total += price
 
-
-def print_summary(counts):
-    print("\n--- WORD COUNTS ---")
-    for word, count in counts.items():
-        if count > 1:
-            print(f"{word}: {count}x")
-        else:
-            print(f"{word}: {count}")
-
-    print(f"Unique words: {len(counts)}")
+    print(f"Items: {len(prices)} | Total: ${total:.2f}")
 
 
 main()
