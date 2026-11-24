@@ -4,7 +4,7 @@ def main():
     print(f"You are {age_in_days} years old.\n")
 
 
-def get_age():
+def get_age(age):
     while True:
         age = int(input("How old are you? "))
         if age > 0:
