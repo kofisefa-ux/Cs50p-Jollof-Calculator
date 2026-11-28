@@ -16,7 +16,7 @@ def get_calories(prompt):
             else:
                 return value
         except ValueError:
-            print("Invalid input. Please enter a whole number or 'cancel'.")
+            pass 
 
 # Get exercises and calories burnt and put them in workouts.
 def get_values():
