@@ -1,33 +1,34 @@
 def main():
-    x, y = get_fraction()
-    percent = convert(x, y)
-    if percent <= 1:
-        print("E")
-    elif percent >= 99:
-        print("F")
-    else:
-        print(f"{percent}%")
-    
+    menu = {
+        "espresso": 3.00,
+        "latte": 4.50,
+        "cappuccino": 4.25,
+        "mocha": 5.00,
+    }
+    orders = take_order(menu)
+    print_order(orders, menu)
 
-def get_fraction():
+def take_order(menu):
+    orders = []
     while True:
-        try:
-            fraction = input("Fraction: ")
-            x_str, y_str = fraction.split("/")
-            x = int(x_str)
-            y = int(y_str)
+        drink = input("Enter drink name (or 'done' to finish): ").strip().lower()
+        if drink == "done":
+            return orders
+        if drink in menu:
+            orders.append(drink)
+            print(f"Added {drink} (${menu[drink]:.2f})")
+        else:
+            print("That drink isn't on the menu.")
 
-            if x < 0 or y < 0 or x > y:
-                raise ValueError
-            if y == 0:
-                raise ZeroDivisionError
+def print_order(orders, menu):
+    print("\n===RECEIPT===")
+    total = 0.0
+    for drink in orders:
+        price = menu[drink]
+        total += price
+        print(f"- {drink.title()}: ${price:.2f}")
+    print(f"Items ordered: {len(orders)}")
+    print(f"Total: ${total:.2f}")
 
-            return x, y
-        except (ValueError, ZeroDivisionError):
-            pass
-
-def convert(x, y):
-    percent = round((x / y) * 100)
-    return percent
 
 main()
