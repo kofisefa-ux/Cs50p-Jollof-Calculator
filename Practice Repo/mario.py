@@ -1,7 +1,7 @@
 def main():
-    distance = get_float("Trip distance: ")
-    efficiency = get_float("Fuel efficiency (per unit): ")
-    price_per_unit = get_float("Fuel price per unit: ")
+    distance = get_positive_float("Trip distance: ")
+    efficiency = get_positive_float("Fuel efficiency (per unit): ")
+    price_per_unit = get_positive_float("Fuel price per unit: ")
 
     fuel_needed = distance / efficiency
     total_cost = fuel_needed * price_per_unit
@@ -10,7 +10,7 @@ def main():
     print(f"Total cost: ${total_cost:.2f}")
 
 
-def get_float(prompt):
+def get_positive_float(prompt):
     while True:
         try:
             raw = input(prompt).strip().lstrip("$").rstrip("km").rstrip("units")
@@ -19,8 +19,7 @@ def get_float(prompt):
                 raise ValueError
             return value
         except ValueError:
-            pass
-
+            pass  # Invalid input, prompt again
 if __name__ == "__main__":
     main()
     
