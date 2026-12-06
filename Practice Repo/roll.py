@@ -42,7 +42,7 @@ def summarize_fares(costs, target):
     total = sum(costs)
     avg = statistics.mean(costs)
 
-    print("\n--- COMMUTE SUMMARY ---")
+    print("\n--- DAILY TRACKER ---")
     print(f"Rides: {len(costs)} | Total: {total:.2f}")
     print(f"Lowest: {min(costs):.2f} | Highest: {max(costs):.2f} | Average: {avg:.2f}")
 
