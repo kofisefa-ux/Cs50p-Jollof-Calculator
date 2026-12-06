@@ -4,7 +4,7 @@ import statistics
 
 def get_max():
     if len(sys.argv) < 2:
-        sys.exit(1)
+        sys.exit("Enter an integer after file.py")
     elif len(sys.argv) > 2:
         sys.exit(1)
     else:
