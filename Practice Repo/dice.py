@@ -1,10 +1,10 @@
 import roll
 
 def main():
-    limit = roll.get_max()
-    rounds = roll.get_rounds()
-    rolls = roll.run_rounds(rounds, limit)
-    roll.summarize(rolls)
+    target = roll.get_target()
+    rides = roll.get_rides()
+    costs = roll.log_rides(rides)
+    roll.summarize_fares(costs, target)
 
 if __name__ == "__main__":
     main()
