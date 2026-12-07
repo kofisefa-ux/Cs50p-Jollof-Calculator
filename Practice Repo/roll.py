@@ -1,3 +1,5 @@
-nums = [3, 8, 12, 5, 19, 24]
-evens = [n for n in nums if n % 2 == 0]
-print("Evens:", evens, "| Count:", len(evens))
+import sys
+
+c = float(sys.argv[1]) if len(sys.argv) > 1 else 20.0
+f = (c * 9 / 5) + 32
+print(f"{c:.1f}C = {f:.1f}F")
