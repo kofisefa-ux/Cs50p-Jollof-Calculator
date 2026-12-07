@@ -1,5 +1,4 @@
-import sys
-
-c = float(sys.argv[1]) if len(sys.argv) > 1 else 20.0
-f = (c * 9 / 5) + 32
-print(f"{c:.1f}C = {f:.1f}F")
+words = ["git", "commit", "python", "streak", "code"]
+lengths = {w: len(w) for w in words}
+longest = max(lengths, key=lengths.get)
+print(f"Longest word: {longest} ({lengths[longest]} letters)")
