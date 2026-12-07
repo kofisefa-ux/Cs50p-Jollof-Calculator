@@ -1,9 +1,3 @@
-import random
-import sys
-
-if len(sys.argv) != 2:
-    sys.exit("Usage: python3 streak.py <count>")
-
-n = int(sys.argv[1])
-picks = [random.randint(1, 10) for _ in range(n)]
-print(f"Picked {len(picks)} numbers | Avg: {sum(picks) / len(picks):.1f}")
+nums = [3, 8, 12, 5, 19, 24]
+evens = [n for n in nums if n % 2 == 0]
+print("Evens:", evens, "| Count:", len(evens))
