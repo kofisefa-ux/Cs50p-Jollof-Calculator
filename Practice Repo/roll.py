@@ -15,7 +15,7 @@ def log_sessions():
     sessions = []
     session_count = 1
     while True:
-        raw = input(f"Input minutes for focus[{session_count}]").strip().lower()
+        raw = input(f"Input minutes for focus[{session_count}]: ").strip().lower()
         if raw == "done":
             return sessions
         try:
@@ -29,8 +29,8 @@ def log_sessions():
 def check_goal(sessions, goal):
     total = sum(sessions)
     if total > goal:
-        print(f"Passed your goal by {total - goal}mins!")
+        print(f"Passed your goal by {total - goal} mins!")
     elif total == goal:
         print("Hit your goal right on the dot!")
     else:
-        print(f"Missed your goal by {goal - total}mins.")
+        print(f"Missed your goal by {goal - total} mins.")
