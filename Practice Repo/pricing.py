@@ -30,3 +30,15 @@ def apply_promo(total, code):
         discounted = total - amount
     return round(max(0.0,discounted), 2)
     
+def get_float(prompt):
+    while True:
+        try:
+            raw = input(prompt).strip().lower()
+            if raw == "done":
+                return None
+            value = float(raw)
+            return value
+        except ValueError:
+            print("Please enter a valid number.")
+
+        
