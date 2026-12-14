@@ -17,3 +17,5 @@ def get_int():
     except ValueError:
         sys.exit("Enter a valid int > 0.")
 
+if __name__ == "__main__":
+    main()
