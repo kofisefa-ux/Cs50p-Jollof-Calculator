@@ -14,3 +14,6 @@ def get_int():
 def main():
     x = get_int()
     print(f"{x} is > 0.")
+
+if __name__ == "__main__":
+    main()
