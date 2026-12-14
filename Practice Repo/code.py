@@ -1,17 +1,16 @@
+import sys
+
+def get_int():
+    if len(sys.argv) != 2:
+        sys.exit("Usage: python code.py <number>")
+    try:
+        value = int(sys.argv[1])
+        if value <= 0:
+            sys.exit("Number must be greater than 0.")
+        return value 
+    except ValueError:
+        sys.exit("Enter a valid int > 0.")
+
 def main():
-    x = get_int("Enter a number: ")
-
-
-def get_int(prompt):
-    while True:
-        raw = input(prompt).strip().lower()
-        if raw == "done":
-            return None
-        try:
-            value = int(raw)
-            return value
-        except ValueError:
-            pass
-
-
-main()
+    x = get_int()
+    print(f"{x} is > 0.")
