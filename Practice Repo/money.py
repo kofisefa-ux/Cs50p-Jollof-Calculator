@@ -4,6 +4,10 @@ def main():
     money = get_money()
     people = get_people("How many people? ")
     print(f"{people} people sharing ${money}")
+    if people is None:
+        return
+    per_person = share(money, people)
+    print(f"Each person: {per_person}")
 
 def get_people(prompt):
     while True:
@@ -29,6 +33,20 @@ def get_money():
         return money
     except ValueError:
         sys.exit("AMOUNT must be a number.")
+
+def share(money, people):
+    if people <= 0:
+        raise ValueError("Number of people must be greater than 0.")
+    try:
+        per_person = round(money / people, 2)
+        return per_person
+    except ValueError as e:
+        print(e)
+        return None
+        
+    
+
+
 
 if __name__ == "__main__":
     main()
