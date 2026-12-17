@@ -1,6 +1,10 @@
 import sys
 
-def check():
+def main():
+    value = get_int()
+    print(f"Your number was {value}.")
+
+def get_int():
     if len(sys.argv) != 2:
         sys.exit()
     try:
@@ -8,4 +12,3 @@ def check():
         return value
     except ValueError:
         sys.exit("Enter a valid integer.")
-    
