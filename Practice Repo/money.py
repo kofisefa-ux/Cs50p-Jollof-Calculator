@@ -1,9 +1,7 @@
-import sys
-if len(sys.argv) != 2:
-    sys.exit()
-if sys.argv[1].isalpha():
-    name = sys.argv[1]
-else:
-    sys.exit("Enter your name.")
+names = []
+for _ in range(3):
+    name = input("Whats your name? ")
+    names.append(name)
 
-print("hello", name)
+for name in sorted(names):
+    print(f"Hello, {name}")
