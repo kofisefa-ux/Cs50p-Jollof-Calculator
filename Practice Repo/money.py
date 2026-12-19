@@ -1,7 +1,7 @@
 import sys
 
 if len(sys.argv) != 2:
-    sys.exit()
+    sys.exit("add a number after file.py")
 try:
     limit = int(sys.argv[1])
     if limit <= 0:
@@ -9,11 +9,9 @@ try:
 except ValueError:
     sys.exit("Enter a number.")
 
-file = open("names.txt", "w")
-
-for _ in range(limit):
+with open("names.txt", "w") as file:
+ for _ in range(limit):
    name = input("What is your name? ")
    file.write(f"{name}\n")
 
-file.close()
 
